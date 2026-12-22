@@ -1,6 +1,10 @@
 https://web.dev/learn/pwa/service-workers
 
-![screenshot1](image.png) (ctrl+shift+v)
+
+(ctrl+shift+v)
+
+
+![screenshot1](screenshots/image.png)
 
 - docela dobrej poznatek do kapitoly 6, nasazeni applikace protoze kdyz zmenim sw.js prohlizec naintaluje novy SW ale ten ceka, start SW bezi dal, doud ho pouziva aspon jeden klient (a to muze byt zalozka v prohlzieci nebo okno naiinstalovane appky)
 - ja ho mela jak v prohlziace tak z plochy = proste dva klienty
@@ -8,12 +12,12 @@ https://web.dev/learn/pwa/service-workers
 - ofc ja to muzu obejit tlacitkem skipWaiting (jen pro vyvoj)
 --------------------------------------------------------------------------------
 
-![screenshot2](image-1.png)
+![screenshot2](screenshots/image-1.png)
 
 - prohlizec ma svou vlastni kratodobou pamet, ktera muze zakryt chybu v cache SW
 - cahtches.match() proheldava vsechyn caceh, i stare verze !!!!
 -> takze se proste mus ismazat v ativate .. 
-![alt text](image-2.png)
+![alt text](screenshots/image-2.png)
 
 
 
