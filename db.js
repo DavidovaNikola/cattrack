@@ -8,6 +8,7 @@ request.onsuccess = (event) => {
     db = event.target.result; // ulozeni databaze do promenne db
     console.log('DB otevrena');
     console.log(db); // kontrola
+    loadCats(); // nactu vsechny kocky pri otevreni databaze
 }
 
 request.onupgradeneeded = (event) => { // spusti se jenom pri prvnim otevreni databaze nebo pri zvyseni verze
@@ -22,9 +23,27 @@ const saveCat = (cat) => {
 
     addRequest.onsuccess = () => {
         console.log('Kocka ulozena');
+        loadCats(); // nactu vsechny kocky po pridani nove
     }
 
     addRequest.onerror = () => {
         console.log('Chyba pri ukladani:', addRequest.error);
     }
 }
+
+const loadCats = () => {
+    const transaction = db.transaction(['cats'], 'readonly');
+    const store = transaction.objectStore('cats');
+    const getRequest = store.getAll(); // ziskam vsechny kocky
+
+    getRequest.onsuccess = () => {
+        const cats = getRequest.result;
+        console.log('Nactene kocky:', cats);
+        showCats(cats);
+    }
+
+    getRequest.onerror = () => {
+        console.log('Chyba pri nacitani:', getRequest.error);
+    }
+}   
+

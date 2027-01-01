@@ -2,7 +2,7 @@ console.log('test');
 
 //service worker pro cattrack
 // jenom nazev cache
-const CACHE_NAME = 'cattrack-cache-v7';
+const CACHE_NAME = 'cattrack-cache-v8';
 
 // seznam souboru k ulozeni
 const FILES = [
@@ -12,7 +12,8 @@ const FILES = [
   '/icon-512.png',
   '/style.css',
   '/manifest.json',
-  '/db.js'
+  '/db.js',
+  '/app.js',
 ];
 
 // install 
